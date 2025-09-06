@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using TuProyecto.Models;
+using BackendAPI.Models;
 
-namespace TuProyecto.Data
+namespace BackendAPI.Data
 {
     public class AppDbContext : DbContext
     {
@@ -14,30 +14,22 @@ namespace TuProyecto.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Definir nombres de tabla en minúscula
             modelBuilder.Entity<Cliente>().ToTable("cliente");
             modelBuilder.Entity<Orden>().ToTable("orden");
             modelBuilder.Entity<Producto>().ToTable("producto");
             modelBuilder.Entity<DetalleOrden>().ToTable("detalleorden");
 
-            // Configuración de decimales
             modelBuilder.Entity<DetalleOrden>()
-                .Property(d => d.PrecioUnitario)
-                .HasColumnType("decimal(18,2)");
+                .Property(d => d.PrecioUnitario).HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<DetalleOrden>()
-                .Property(d => d.Subtotal)
-                .HasColumnType("decimal(18,2)");
+                .Property(d => d.Subtotal).HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<Orden>()
-                .Property(o => o.Total)
-                .HasColumnType("decimal(18,2)");
+                .Property(o => o.Total).HasColumnType("decimal(18,2)");
 
             modelBuilder.Entity<Producto>()
-                .Property(p => p.PrecioUnitario)
-                .HasColumnType("decimal(18,2)");
-
-            base.OnModelCreating(modelBuilder);
+                .Property(p => p.PrecioUnitario).HasColumnType("decimal(18,2)");
         }
     }
 }

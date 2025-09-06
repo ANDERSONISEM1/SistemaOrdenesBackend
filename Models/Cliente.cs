@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace TuProyecto.Models
+namespace BackendAPI.Models
 {
     public class Cliente
     {
@@ -22,23 +22,3 @@ namespace TuProyecto.Models
         public ICollection<Orden> Ordenes { get; set; } = new List<Orden>();
     }
 }
-
-
-/*
-USE master;
-
--- Poner la base de datos en modo de un solo usuario y desconectar a todos
-ALTER DATABASE Pedido
-SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-
--- Borrar la base de datos
-DROP DATABASE Pedido;
-*/
-
-/*
-Parallel crear una nueva migracio inicial 
-
-dotnet ef migrations add InitialCreate
-
-aplicar  la migracion a la base de datos nueva 
-dotnet ef database update*/

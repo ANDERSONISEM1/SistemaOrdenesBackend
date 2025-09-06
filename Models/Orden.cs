@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TuProyecto.Models
+namespace BackendAPI.Models
 {
     public class Orden
     {

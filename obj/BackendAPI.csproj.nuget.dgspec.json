@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\BackendAPI.csproj": {}
+    "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\BackendAPI.csproj": {}
   },
   "projects": {
-    "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\BackendAPI.csproj": {
+    "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\BackendAPI.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\BackendAPI.csproj",
+        "projectUniqueName": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\BackendAPI.csproj",
         "projectName": "BackendAPI",
-        "projectPath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\BackendAPI.csproj",
+        "projectPath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\BackendAPI.csproj",
         "packagesPath": "C:\\Users\\primer\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\obj\\",
+        "outputPath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\primer\\AppData\\Roaming\\NuGet\\NuGet.Config"

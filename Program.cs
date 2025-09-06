@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using TuProyecto.Data;
+using BackendAPI.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,28 +7,39 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Agregar servicios de controllers
+// ✅ Configurar CORS
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngular",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200") // Angular
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
+// Add Controllers
 builder.Services.AddControllers();
 
-// ----------------------
-// Agregar Swagger
+// Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-// ----------------------
 
 var app = builder.Build();
 
-// ----------------------
-// Configurar Swagger en Development
+// Swagger config
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
-// ----------------------
 
 app.UseHttpsRedirection();
+
+// ✅ Activar CORS
+app.UseCors("AllowAngular");
+
 app.UseAuthorization();
 app.MapControllers();
-
 app.Run();

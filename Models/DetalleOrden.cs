@@ -1,4 +1,4 @@
-namespace TuProyecto.Models
+namespace BackendAPI.Models
 {
     public class DetalleOrden
     {

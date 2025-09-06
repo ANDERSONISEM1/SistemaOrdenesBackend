@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "k+um5+1RDCU=",
+  "dgSpecHash": "86Jusu0RsOs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\backendAPI\\BackendAPI.csproj",
+  "projectFilePath": "C:\\Users\\primer\\Desktop\\Sistema de Ordenes\\backend\\BackendAPI\\BackendAPI.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\primer\\.nuget\\packages\\azure.core\\1.35.0\\azure.core.1.35.0.nupkg.sha512",
     "C:\\Users\\primer\\.nuget\\packages\\azure.identity\\1.10.3\\azure.identity.1.10.3.nupkg.sha512",
