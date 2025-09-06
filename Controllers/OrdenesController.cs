@@ -40,19 +40,57 @@ namespace BackendAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<Orden>> PostOrden(Orden orden)
+        public async Task<ActionResult<Orden>> PostOrden([FromBody] Orden orden)
         {
-            // Calcular subtotal y total
-            foreach (var detalle in orden.Detalles)
+            try
             {
-                detalle.Subtotal = detalle.Cantidad * detalle.PrecioUnitario;
+                // 👤 Guardar cliente si es nuevo
+                if (orden.Cliente != null)
+                {
+                    if (orden.Cliente.Id == 0)
+                    {
+                        _context.Clientes.Add(orden.Cliente);
+                        await _context.SaveChangesAsync();
+                    }
+
+                    orden.ClienteId = orden.Cliente.Id;
+                    orden.Cliente = null; // evitar conflicto de tracking
+                }
+
+                // 🔗 Vincular detalles con la orden
+                foreach (var d in orden.Detalles)
+                {
+                    d.Orden = orden;
+                    if (d.Subtotal <= 0)
+                        d.Subtotal = d.Cantidad * d.PrecioUnitario;
+                }
+
+                // ✅ Calcular total
+                orden.Total = orden.Detalles.Sum(x => x.Subtotal);
+
+                _context.Ordenes.Add(orden);
+                await _context.SaveChangesAsync();
+
+                return CreatedAtAction(nameof(GetOrden), new { id = orden.Id }, orden);
             }
-            orden.Total = orden.Detalles.Sum(d => d.Subtotal);
-
-            _context.Ordenes.Add(orden);
-            await _context.SaveChangesAsync();
-
-            return CreatedAtAction(nameof(GetOrden), new { id = orden.Id }, orden);
+            catch (DbUpdateException ex)
+            {
+                return BadRequest(new
+                {
+                    error = "Error al guardar en BD",
+                    detalle = ex.InnerException?.Message ?? ex.Message,
+                    stack = ex.StackTrace
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    error = "Error general",
+                    detalle = ex.Message,
+                    stack = ex.StackTrace
+                });
+            }
         }
     }
 }
